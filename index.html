@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Case Intake Portal</title>
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --panel-bg: #111827;
+            --input-bg: #1f2937;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --gold-accent: #d4af37;      
+            --gold-hover: #b8962e;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* Using standard robust system fonts to prevent broken rendering symbols */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.01) 0%, transparent 40%);
+        }
+
+        @keyframes containerEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .portal-wrapper {
+            background-color: var(--panel-bg);
+            width: 100%;
+            max-width: 680px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            animation: containerEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .firm-header {
+            padding: 40px 40px 30px 40px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .firm-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+        }
+
+        .firm-badge {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .firm-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        form {
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-accent);
+            margin-bottom: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            opacity: 0.8;
+        }
+
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border-color);
+            margin-left: 16px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            transition: color 0.2s ease;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: var(--input-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        input:hover, select:hover {
+            border-color: rgba(214, 175, 87, 0.3);
+        }
+
+        input:focus, select:focus {
+            border-color: var(--gold-accent);
+            background-color: #17202c;
+            box-shadow: 0 0 0 3px rgba(214, 175, 87, 0.15);
+        }
+
+        /* Clean custom drop-down styling avoiding external font shapes */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background-color: transparent;
+            color: var(--gold-accent);
+            border: 1px solid var(--gold-accent);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--gold-accent);
+            color: var(--bg-main);
+            box-shadow: 0 8px 20px rgba(214, 175, 87, 0.15);
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .status-alert {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+            animation: containerEntrance 0.3s ease;
+        }
+
+        .status-alert.success {
+            display: block;
+            background-color: rgba(16, 185, 129, 0.08);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .status-alert.error {
+            display: block;
+            background-color: rgba(239, 68, 68, 0.08);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .firm-header, form {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="portal-wrapper">
+    <div class="firm-header">
+        <div class="firm-badge">Legal Counsel & Associates</div>
+        <h1>Centralized Case Intake Portal</h1>
+        <p class="firm-subtitle">Securely process information directly into the workflow automation queue.</p>
+    </div>
+
+    <form id="legalIntakeForm">
+        
+        <div class="section-title">Client Profile</div>
+        
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label for="clientName">Full Client Legal Name</label>
+                <input type="text" id="clientName" name="clientName" placeholder="e.g., Jonathan Vance" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Primary Email Address</label>
+                <input type="email" id="email" name="email" placeholder="client@domain.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Contact Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 0199" required>
+            </div>
+        </div>
+
+        <div class="section-title">Case Specifics</div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="caseType">Practice Area / Case Type</label>
+                <select id="caseType" name="caseType" required>
+                    <option value="" disabled selected>Select practice area</option>
+                    <option value="Personal Injury">Personal Injury</option>
+                    <option value="Family Law">Family Law</option>
+                    <option value="Criminal Defense">Criminal Defense</option>
+                    <option value="Corporate Law">Corporate Law</option>
+                    <option value="Estate Planning">Estate Planning</option>
+                    <option value="Real Estate">Real Estate</option>
+                    <option value="Immigration">Immigration</option>
+                    <option value="Employment Law">Employment Law</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="attorney">Assigned Counsel</label>
+                <select id="attorney" name="attorney" required>
+                    <option value="" disabled selected>Select retainer attorney</option>
+                    <option value="Sarah Jenkins">Sarah Jenkins, Esq.</option>
+                    <option value="Michael Chang">Michael Chang, Esq.</option>
+                    <option value="David Ross">David Ross, Esq.</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="filingDeadline">Statutory Filing Deadline</label>
+                <input type="date" id="filingDeadline" name="filingDeadline" required>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Initial Processing Status</label>
+                <select id="status" name="status" required>
+                    <option value="Active" selected>Active Case File</option>
+                    <option value="Awaiting Documents">Awaiting Client Documents</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" id="submitBtn">Commit Case to Archive</button>
+        <div id="statusAlert" class="status-alert"></div>
+    </form>
+</div>
+
+<script>
+    const WEBHOOK_URL = 'https://your-n8n-instance.com/webhook/your-endpoint-id';
+
+    document.getElementById('legalIntakeForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const statusAlert = document.getElementById('statusAlert');
+        
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'Encrypting & Transmitting...';
+        statusAlert.className = 'status-alert';
+        statusAlert.style.display = 'none';
+
+        const payloadData = {
+            clientName: document.getElementById('clientName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            caseType: document.getElementById('caseType').value,
+            attorney: document.getElementById('attorney').value,
+            filingDeadline: document.getElementById('filingDeadline').value,
+            lastContactDate: new Date().toISOString().split('T')[0], 
+            status: document.getElementById('status').value
+        };
+
+        try {
+            const response = await fetch(https://shihabsakif2767.duckdns.org/webhook-test/b25b8647-c98a-4c5d-a22a-57616bec1470, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payloadData)
+            });
+
+            if (response.ok) {
+                statusAlert.innerText = 'Record successfully committed to firm workflow database.';
+                statusAlert.className = 'status-alert success';
+                document.getElementById('legalIntakeForm').reset();
+                document.getElementById('status').value = 'Active'; 
+            } else {
+                throw new Error();
+            }
+        } catch (error) {
+            statusAlert.innerText = 'Transmission intercept. Verify instance configuration or webhook endpoint.';
+            statusAlert.className = 'status-alert error';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'Commit Case to Archive';
+        }
+    });
+</script>
+
+</body>
+</html>
